@@ -126,6 +126,10 @@ section.block{padding:88px 0 0}
 footer{margin-top:64px; border-top:1px solid var(--line); padding:32px 0 48px; color:var(--muted); font-size:15px}
 footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
 footer a{text-decoration:none; font-weight:500}
+.visits{display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 14px; order:3; flex-basis:auto}
+.visits svg{width:16px; height:16px; flex:none}
+.visits b{color:var(--ink); font-variant-numeric:tabular-nums}
+.visits .v-dot{opacity:.6}
 .manage-link{background:none; border:0; color:var(--muted); font:inherit; cursor:pointer; padding:0; text-decoration:underline}
 
 /* manage mode */
@@ -331,6 +335,7 @@ dialog.dlg::backdrop{background:rgba(20,26,36,.5)}
 <footer>
   <div class="wrap">
     <span>© Raise Independent Kids · part of Tiaras</span>
+    <span class="visits" id="visits" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span><b id="v-site">0</b> visitors</span><span class="v-dot">·</span><span><b id="v-page">0</b> views of this page</span></span>
     <span>
       <a href="#shop">Shop</a>
       &nbsp;&nbsp;
@@ -412,10 +417,28 @@ dialog.dlg::backdrop{background:rgba(20,26,36,.5)}
       return '<a class="gram" href="'+esc(url)+'" target="_blank" rel="noopener"><span class="fmt">'+esc(x.fmt||'Post')+' · '+esc(fmtDate(x.date))+'</span><div><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p></div><button class="del" data-del="instagram:'+esc(x.id)+'" aria-label="Delete post">×</button></a>';
     }).join('');
   }
+
+  // ---------- visitor counter (one visit per browser session; page views once per session per page) ----------
+  var CNT = 'https://abacus.jasoncameron.dev/', NS = 'raiseindependentkids.github.io';
+  var counts = {};
+  function seen(k){ try { if (sessionStorage.getItem('rik-'+k)) return true; sessionStorage.setItem('rik-'+k,'1'); } catch(e){} return false; }
+  function count(k, cb){
+    if (counts[k] != null) return cb(counts[k]);
+    fetch(CNT + (seen(k) ? 'get/' : 'hit/') + NS + '/' + k).then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(j){ if (typeof j.value === 'number') { counts[k] = j.value; cb(j.value); } }).catch(function(){});
+  }
+  var fmtN = function(n){ return n.toLocaleString('en-IN'); };
+  function showCounts(page){
+    count('visitors', function(n){ $('v-site').textContent = fmtN(n); $('visits').hidden = false; });
+    count('page-' + page, function(n){ if (currentPage === page) $('v-page').textContent = fmtN(n); });
+  }
+  var currentPage = 'home';
+
   function route(){
     var h = location.hash;
     if (h === '#coming-soon') h = '#shop';
     var page = h === '#about' ? 'about' : h === '#shop' ? 'shop' : 'home';
+    if (page !== currentPage || !counts['page-'+page]) { currentPage = page; showCounts(page); }
     $('page-home').hidden = page !== 'home'; $('page-about').hidden = page !== 'about'; $('page-shop').hidden = page !== 'shop';
     document.querySelectorAll('nav.links a[data-page]').forEach(function(a){ if (a.getAttribute('data-page') === page) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     if (page !== 'home') { window.scrollTo(0,0); return; }
