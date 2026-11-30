@@ -163,6 +163,29 @@ dialog.dlg::backdrop{background:rgba(20,26,36,.5)}
 .soon-txt{flex:1; font-size:16px}
 .soon-go{font-size:22px; font-weight:700}
 @media (max-width:760px){.soon-band{flex-wrap:wrap; gap:10px; padding:16px 18px} .soon-go{display:none} .shop-page{padding-top:36px}}
+/* products + policies */
+.prods{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px}
+.prod{background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:22px; display:flex; flex-direction:column}
+.prod h3{font-family:var(--display); font-size:19px; letter-spacing:-.01em; margin:10px 0 6px}
+.prod p{color:var(--muted); font-size:15px; margin:0 0 18px; flex:1}
+.ptype{align-self:flex-start; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; background:var(--sun-soft); border-radius:999px; padding:4px 10px}
+.ptype.dig{background:var(--sage-soft)}
+.pfoot{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.pfoot b{font-family:var(--display); font-size:22px}
+.psoon{font-size:13px; font-weight:600; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:5px 10px}
+.legal{padding:56px 0 64px; max-width:760px}
+.legal h1{font-family:var(--display); font-weight:800; font-size:clamp(36px,5vw,56px); letter-spacing:-.03em; line-height:1; margin:0}
+.legal .lede{font-size:19px; margin:18px 0 0}
+.legal-nav{display:flex; flex-wrap:wrap; gap:10px; margin:28px 0 8px}
+.legal-nav a{text-decoration:none; font-weight:600; font-size:14px; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:8px 14px; color:var(--ink)}
+.legal article{border-top:1px solid var(--line); padding-top:28px; margin-top:32px; scroll-margin-top:90px}
+.legal h2{font-family:var(--display); font-size:26px; letter-spacing:-.02em; margin:0 0 12px}
+.legal ul{padding-left:20px; margin:0}
+.legal li{margin:0 0 10px}
+.legal p{margin:0 0 12px}
+.legal a{color:var(--ink)}
+.legal-links a{margin-left:14px}
+@media (max-width:760px){.legal-links{display:block; margin-top:10px} .legal-links a{margin:0 14px 0 0} .legal{padding-top:36px}}
 /* coming soon */
 .soon{margin-top:8px; border-radius:24px; padding:44px 40px; background:var(--sun-soft); display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:start}
 .soon .kicker{display:inline-block; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); background:var(--sun); border-radius:999px; padding:6px 12px; margin:0 0 18px}
@@ -307,7 +330,95 @@ dialog.dlg::backdrop{background:rgba(20,26,36,.5)}
       </form>
     </div>
   </section>
+  <section class="block" aria-labelledby="range-h">
+    <div class="block-head">
+      <h2 id="range-h">The first range</h2>
+      <p>Prices include free delivery anywhere in India. Printed items are made to order with your child's name.</p>
+    </div>
+    <ul class="prods">
+      <li class="prod"><span class="ptype">Printed</span><h3>Personalised chore chart (A4)</h3><p>Your child's name on an age-wise chores chart for 4 to 10 year-olds. Printed on thick 300 GSM board.</p><div class="pfoot"><b>₹349</b><span class="psoon">Coming soon</span></div></li>
+      <li class="prod"><span class="ptype">Printed</span><h3>Personalised chore chart (A3)</h3><p>The bigger wall size, with room for the whole week and a reward row.</p><div class="pfoot"><b>₹449</b><span class="psoon">Coming soon</span></div></li>
+      <li class="prod"><span class="ptype">Printed</span><h3>My Independence notebook (A5)</h3><p>A named, wire-bound tracker notebook for mornings, homework and screen time.</p><div class="pfoot"><b>₹449</b><span class="psoon">Coming soon</span></div></li>
+      <li class="prod"><span class="ptype">Printed</span><h3>Chart + notebook bundle</h3><p>The A3 chore chart and the A5 notebook together, with your child's name on both.</p><div class="pfoot"><b>₹749</b><span class="psoon">Coming soon</span></div></li>
+      <li class="prod"><span class="ptype dig">Digital</span><h3>Digital routine trackers</h3><p>Printable morning, homework and screen-time trackers. Print at home as often as you like.</p><div class="pfoot"><b>₹149</b><span class="psoon">Coming soon</span></div></li>
+      <li class="prod"><span class="ptype dig">Digital</span><h3>Digital chore charts</h3><p>Printable age-wise chore charts for 4 to 10 year-olds, plus a blank one to fill in yourself.</p><div class="pfoot"><b>₹199</b><span class="psoon">Coming soon</span></div></li>
+      <li class="prod"><span class="ptype dig">Digital</span><h3>Big independence bundle</h3><p>Every tracker and chore chart, plus weekend DIY craft sheets they can do on their own.</p><div class="pfoot"><b>₹499</b><span class="psoon">Coming soon</span></div></li>
+    </ul>
+  </section>
+
   <p class="shop-back"><a href="#top">← Back to daily tips</a></p>
+</div>
+
+<div id="page-legal" hidden>
+  <section class="legal" aria-labelledby="legal-h">
+    <p class="shop-tag">Policies</p>
+    <h1 id="legal-h">Our policies</h1>
+    <p class="lede">Plain-English rules for buying from the Raise Independent Kids shop, part of the Tiaras family. Last updated 29 November 2026.</p>
+    <nav class="legal-nav" aria-label="Policies"><a href="#contact">Contact</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refunds">Refunds &amp; cancellations</a><a href="#shipping">Shipping</a></nav>
+
+    <article id="contact">
+      <h2>Contact us</h2>
+      <p>Raise Independent Kids is run by Tiaras, owned and operated by Sandip Talapatra, Pune, Maharashtra, India.</p>
+      <ul>
+        <li>Email: <a href="mailto:tiarasuniverse@gmail.com">tiarasuniverse@gmail.com</a></li>
+        <li>Instagram: <a href="https://www.instagram.com/raiseindependentkids/" target="_blank" rel="noopener">@raiseindependentkids</a></li>
+        <li>Location: Pimple Saudagar, Pune, Maharashtra 411027, India</li>
+      </ul>
+      <p>We reply within 2 working days (Monday to Saturday).</p>
+    </article>
+
+    <article id="terms">
+      <h2>Terms and conditions</h2>
+      <p>By using this website or buying from us, you agree to these terms.</p>
+      <ul>
+        <li><b>Products.</b> We sell printed products made to order (chore charts, trackers, notebooks) and digital printables you download and print at home. Colours on screen may differ slightly from the printed item.</li>
+        <li><b>Prices.</b> All prices are in Indian rupees and include delivery within India. We may change prices at any time; the price shown when you pay is the price you pay.</li>
+        <li><b>Payment.</b> Payments are processed securely by our payment partner. We never see or store your card or bank details. Orders are prepaid only.</li>
+        <li><b>Personalisation.</b> You are responsible for checking the names and details you give us. We print exactly what you enter.</li>
+        <li><b>Digital products.</b> You get a personal licence to print for your own family or one classroom. You may not resell, share or republish the files.</li>
+        <li><b>Content.</b> Tips and ideas on this site are general parenting suggestions, not medical, psychological or professional advice. Use your judgement and supervise children.</li>
+        <li><b>Intellectual property.</b> All text, designs and logos belong to Tiaras and may not be copied without permission.</li>
+        <li><b>Liability.</b> Our total liability for any order is limited to the amount you paid for it.</li>
+        <li><b>Law.</b> These terms follow the laws of India, and courts in Pune, Maharashtra have jurisdiction.</li>
+      </ul>
+    </article>
+
+    <article id="privacy">
+      <h2>Privacy policy</h2>
+      <p>We collect only what we need to run the shop and the website.</p>
+      <ul>
+        <li><b>What we collect.</b> Your name, email, phone number and delivery address when you order; your child's first name only if you want it printed; your email if you join the sneak-peek list.</li>
+        <li><b>How we use it.</b> To make and deliver your order, send order updates, answer your messages and, if you joined the list, tell you about new products. You can unsubscribe at any time.</li>
+        <li><b>Who we share it with.</b> Our payment partner (to take payment), our print and delivery partners (to print and ship your order) and our email form service. We never sell your data.</li>
+        <li><b>Children.</b> A child's name is used only to print that order. We do not knowingly collect any other information about children.</li>
+        <li><b>Visitor counts.</b> The site counts visits and page views as simple totals. It does not identify you.</li>
+        <li><b>Your rights.</b> Email us to see, correct or delete the information we hold about you.</li>
+      </ul>
+    </article>
+
+    <article id="refunds">
+      <h2>Refunds and cancellations</h2>
+      <ul>
+        <li><b>Cancellations.</b> You can cancel a printed order within 12 hours of paying, before it goes to print, for a full refund. Email us with your order details.</li>
+        <li><b>Damaged or wrong items.</b> If a printed item arrives damaged, misprinted or different from what you ordered, email us within 48 hours of delivery with a photo. We will send a free replacement or a full refund.</li>
+        <li><b>Personalised items.</b> Because they are made for your child, we cannot accept returns for change of mind, or for spelling mistakes in details you entered.</li>
+        <li><b>Digital products.</b> Downloads cannot be returned. If a file does not open or the download link does not work, email us and we will fix it or refund you.</li>
+        <li><b>Refund timing.</b> Approved refunds go back to your original payment method within 5 to 7 working days.</li>
+      </ul>
+    </article>
+
+    <article id="shipping">
+      <h2>Shipping and delivery</h2>
+      <ul>
+        <li><b>Where we ship.</b> Anywhere in India. Delivery is free.</li>
+        <li><b>When.</b> Printed items are made to order and usually dispatched within 3 to 5 working days, then delivered in 3 to 7 working days depending on your location.</li>
+        <li><b>Tracking.</b> We email you a tracking link once your order is dispatched.</li>
+        <li><b>Payment.</b> Prepaid orders only; no cash on delivery.</li>
+        <li><b>Digital products.</b> No shipping: you get the download link straight after payment, and by email.</li>
+        <li><b>Problems.</b> If your parcel has not arrived within 12 working days of ordering, email us and we will trace it or resend it.</li>
+      </ul>
+    </article>
+  </section>
 </div>
 
 <div id="page-about" hidden>
@@ -346,6 +457,7 @@ dialog.dlg::backdrop{background:rgba(20,26,36,.5)}
       <a href="https://www.youtube.com/@raiseindependentkids" target="_blank" rel="noopener">YouTube</a>
       &nbsp;&nbsp;
       <a href="https://www.instagram.com/raiseindependentkids/" target="_blank" rel="noopener">Instagram</a>
+      <span class="legal-links"><a href="#contact">Contact</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refunds">Refunds</a><a href="#shipping">Shipping</a></span>
       <span id="manage-wrap" hidden>&nbsp;&nbsp;<button class="manage-link" id="manage-toggle">Manage posts</button></span>
     </span>
   </div>
@@ -454,10 +566,12 @@ dialog.dlg::backdrop{background:rgba(20,26,36,.5)}
   function route(){
     var h = location.hash;
     if (h === '#coming-soon') h = '#shop';
-    var page = h === '#about' ? 'about' : h === '#shop' ? 'shop' : 'home';
+    var legalIds = ['#contact','#terms','#privacy','#refunds','#shipping','#policies'];
+    var page = h === '#about' ? 'about' : h === '#shop' ? 'shop' : legalIds.indexOf(h) > -1 ? 'legal' : 'home';
     if (page !== currentPage || !counts['page-'+page]) { currentPage = page; showCounts(page); }
-    $('page-home').hidden = page !== 'home'; $('page-about').hidden = page !== 'about'; $('page-shop').hidden = page !== 'shop';
+    $('page-home').hidden = page !== 'home'; $('page-about').hidden = page !== 'about'; $('page-shop').hidden = page !== 'shop'; $('page-legal').hidden = page !== 'legal';
     document.querySelectorAll('nav.links a[data-page]').forEach(function(a){ if (a.getAttribute('data-page') === page) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    if (page === 'legal') { var sec = h !== '#policies' && document.getElementById(h.slice(1)); if (sec) sec.scrollIntoView(); else window.scrollTo(0,0); return; }
     if (page !== 'home') { window.scrollTo(0,0); return; }
     var id = h.slice(1), el = id && id !== 'top' ? document.getElementById(id) : null;
     if (el) el.scrollIntoView(); else if (h === '#top') window.scrollTo(0,0);
